@@ -1,0 +1,40 @@
+spring:
+  application:
+    name: Food-Delivery-System
+
+  datasource:
+    url: ${POSTGRES_DB_URL}
+    username: ${POSTGRES_DB_USERNAME}
+    password: ${POSTGRES_DB_PASSWORD}
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+
+  data:
+    mongodb:
+      uri: ${MONGO_DB_URL}
+    redis:
+      url: ${REDIS_URL}
+
+
+jwt:
+  secretKey: ${JWT_SECRET_KEY}
+  expirationTimeMinutes: 30
+
+cart:
+  ttlMinutes: 30
+
+delivery:
+  assignment:
+    timeoutSeconds: 30
+    checkIntervalMs: 10000
+
+server:
+  servlet:
+    context-path: /api
+  port: 8080
